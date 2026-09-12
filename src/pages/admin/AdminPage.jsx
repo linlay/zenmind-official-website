@@ -1,3 +1,4 @@
+import { UpdateFeedsPanel } from "./UpdateFeedsPanel";
 import { Link } from 'react-router-dom';
 import { languages } from '../../content';
 import { isAdminUser } from '../../shared/auth';
@@ -42,6 +43,7 @@ export function AdminPage({ lang, auth }) {
   return (
     <section className="page-section admin-page">
       <PageHeader eyebrow={copy.admin.eyebrow} title={copy.admin.title} intro={copy.admin.intro} />
+      <UpdateFeedsPanel key={auth.user.id} lang={lang} />
       <div className="admin-dashboard" data-reveal>
         <article className="content-card admin-overview-card">
           <div className="profile-section-top">

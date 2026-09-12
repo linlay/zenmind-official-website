@@ -11,7 +11,7 @@
 - 展示安装入口与官方链接
 - 提供 FAQ 与隐私页
 - 不承载业务 API
-- 不承载登录态和产品后台
+- 承载登录 UI 和官网 Admin 更新清单管理；权限与数据归后端
 - 不维护安装脚本、发布脚本和后端部署配置
 
 本仓库提供官网容器部署入口；安装、release 与更上层发布编排由 `zenmind-deploy` 负责。
@@ -163,3 +163,7 @@ docker compose config
 4. 容器部署依赖外部网络 `zenmind-official-net`
 5. `dist/` 是构建结果，不应手工维护
 6. `node_modules/` 不是事实源
+
+## 更新清单管理
+
+官网 Admin 的更新清单界面位于 `src/pages/admin/UpdateFeedsPanel.jsx`，通过已有 Cookie 登录与 CSRF API 调用后端 `/api/admin/updates`。前端角色判断只控制展示，管理员授权必须在后端执行。清单名称为稳定路径参数；数据、历史修订和发布事务均由后端维护。

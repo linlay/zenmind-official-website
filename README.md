@@ -13,6 +13,7 @@ ZenMind 官网前端仓库，用于构建并发布 `www.zenmind.cc` 的双语官
 - 文档、新闻、市场页面
 - GitHub 与官方 deploy 入口引导
 - `/login` 统一认证入口 UI
+- `/admin` 和 `/en/admin` 更新清单管理 UI
 
 不负责的内容：
 
@@ -160,3 +161,11 @@ docker compose config
 - `/login` 登录 UI 构建通过，并只依赖 `VITE_API_BASE`
 
 # zenmind-website
+
+## Admin 更新清单
+
+管理员登录后，在 `/admin`（英文 `/en/admin`）的“更新清单”区域新增、编辑、启停命名清单，例如 `desktop-latest.json` 和 `desktop-beta.json`。每个名称对应 `/api/updates/{name}`，名称创建后不可修改。
+
+编辑器维护说明、启用状态和完整 Desktop manifest JSON；保存已启用清单立即生效。真实安装包须提前上传，界面不上传文件或代算 hash。保存失败保留草稿；修订冲突应先复制草稿再重新加载。历史区显示最近 20 次修改，可载入编辑器后另存为新修订。停用清单的公开地址返回 404。
+
+Admin API 的每次读取和写入均由后端校验管理员权限，写入还校验 Cookie 会话 CSRF。React 权限判断仅控制展示。更新清单的数据库和校验逻辑留在 `zenmind-official-server`，官网仅负责管理 UI；没有修改下载页或新增 releasectl 命令。
