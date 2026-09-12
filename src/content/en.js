@@ -396,7 +396,7 @@ export const en = {
     },
     updates: {
       "title": "Update feeds",
-      "intro": "Manage named update feeds, each with its own public URL and revision history.",
+      "intro": "Manage JSON files in the server updates directory. Public files can also be added or replaced manually.",
       "add": "New feed",
       "list": "Update feed list",
       "empty": "No feeds yet. Create a feed to get started.",

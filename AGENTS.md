@@ -166,4 +166,4 @@ docker compose config
 
 ## 更新清单管理
 
-官网 Admin 的更新清单界面位于 `src/pages/admin/UpdateFeedsPanel.jsx`，通过已有 Cookie 登录与 CSRF API 调用后端 `/api/admin/updates`。前端角色判断只控制展示，管理员授权必须在后端执行。清单名称为稳定路径参数；数据、历史修订和发布事务均由后端维护。
+官网 Admin 的更新清单界面位于 `src/pages/admin/UpdateFeedsPanel.jsx`，通过已有 Cookie 登录与 CSRF API 调用后端 `/api/admin/updates`。前端角色判断只控制展示，管理员授权必须在后端执行。清单名称为稳定路径参数；公开内容直接来自后端 UPDATES_DIR 目录；Admin 维护同一文件，说明和历史存放于私有 .admin 子目录。

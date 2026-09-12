@@ -168,4 +168,6 @@ docker compose config
 
 编辑器维护说明、启用状态和完整 Desktop manifest JSON；保存已启用清单立即生效。真实安装包须提前上传，界面不上传文件或代算 hash。保存失败保留草稿；修订冲突应先复制草稿再重新加载。历史区显示最近 20 次修改，可载入编辑器后另存为新修订。停用清单的公开地址返回 404。
 
-Admin API 的每次读取和写入均由后端校验管理员权限，写入还校验 Cookie 会话 CSRF。React 权限判断仅控制展示。更新清单的数据库和校验逻辑留在 `zenmind-official-server`，官网仅负责管理 UI；没有修改下载页或新增 releasectl 命令。
+Admin API 的每次读取和写入均由后端校验管理员权限，写入还校验 Cookie 会话 CSRF。React 权限判断仅控制展示。更新清单的目录存储和校验逻辑留在 `zenmind-official-server`，官网仅负责管理 UI；没有修改下载页或新增 releasectl 命令。
+
+更新清单由后端 `UPDATES_DIR` 目录直接提供；手动放入或替换 JSON 即时生效。Admin 编辑相同文件，私有说明和历史保留在 `.admin/`，停用内容保留在 `.disabled/`。
