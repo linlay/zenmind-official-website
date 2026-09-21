@@ -415,7 +415,7 @@ export const en = {
       "disabledHint": "Disabled feeds return 404 at their public URL.",
       "manifest": "Manifest JSON",
       "format": "Format",
-      "manifestHint": "Enter the actual version, publication time, HTTPS package URLs, byte sizes and SHA-256 values. Use stable for production or beta for testing. macOS uses ZIP; Windows uses EXE.",
+      "manifestHint": "Enter the actual version, publication time, HTTPS package URLs, byte sizes and SHA-256 values. Test and production use update URLs on different domains. Valid prerelease versions are supported. macOS uses ZIP; Windows uses EXE.",
       "saveLive": "Save and apply",
       "save": "Save configuration",
       "saving": "Saving…",
@@ -430,7 +430,7 @@ export const en = {
       "discard": "Discard unsaved changes?",
       "errors": {
             "invalid_json": "Invalid JSON. Check the syntax and retry.",
-            "invalid_update": "Validation failed. Check the name, channel, version, time, package URL, size and checksum.",
+            "invalid_update": "Validation failed. Check the name, version, time, package URL, size and checksum.",
             "update_conflict": "This feed was changed by another administrator. Copy your draft before reloading the current revision.",
             "unauthorized": "Your session expired. Sign in again.",
             "forbidden": "Administrator access is required.",

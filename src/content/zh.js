@@ -413,7 +413,7 @@ export const zh = {
       "disabledHint": "保存为停用状态，公开地址返回 404。",
       "manifest": "清单内容（JSON）",
       "format": "格式化",
-      "manifestHint": "填写真实版本、发布时间、安装包 HTTPS 地址、字节数和 SHA-256。正式版 channel 使用 stable，测试版可使用 beta。macOS 使用 ZIP，Windows 使用 EXE。",
+      "manifestHint": "填写真实版本、发布时间、安装包 HTTPS 地址、字节数和 SHA-256。测试和生产环境通过不同域名的更新地址区分，可填写合法的预发布版本号。macOS 使用 ZIP，Windows 使用 EXE。",
       "saveLive": "保存并生效",
       "save": "保存配置",
       "saving": "正在保存…",
@@ -428,7 +428,7 @@ export const zh = {
       "discard": "有未保存的修改，是否放弃？",
       "errors": {
             "invalid_json": "JSON 格式错误，请检查后重试。",
-            "invalid_update": "清单校验失败，请检查名称、渠道、版本、时间、安装包地址、大小和校验值。",
+            "invalid_update": "清单校验失败，请检查名称、版本、时间、安装包地址、大小和校验值。",
             "update_conflict": "其他管理员已修改此清单。请先复制保留草稿，再重新加载当前版本。",
             "unauthorized": "登录已失效，请重新登录管理员账号。",
             "forbidden": "需要管理员权限。",

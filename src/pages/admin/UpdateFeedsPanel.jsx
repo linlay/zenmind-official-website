@@ -3,8 +3,8 @@ import { languages } from '../../content';
 import { apiBase, apiRequest } from '../../shared/api';
 import '../../styles/pages/update-feeds.css';
 
-function template(channel = 'stable') {
-  return { schemaVersion: 1, productId: '', channel, version: '', publishedAt: new Date().toISOString(), releaseNotes: { 'zh-CN': [], 'en-US': [] }, artifacts: { 'darwin-arm64': { url: '', size: 0, sha256: '' } } };
+function template() {
+  return { schemaVersion: 1, productId: '', version: '', publishedAt: new Date().toISOString(), releaseNotes: { 'zh-CN': [], 'en-US': [] }, artifacts: { 'darwin-arm64': { url: '', size: 0, sha256: '' } } };
 }
 const format = (value) => JSON.stringify(value, null, 2);
 const publicPath = (name) => `${apiBase}/updates/${encodeURIComponent(name)}`;
@@ -94,7 +94,7 @@ export function UpdateFeedsPanel({ lang }) {
           <p id="update-manifest-hint" className="updates-hint">{copy.manifestHint}</p>
           <div className="updates-buttons"><button type="submit" className="button button-primary" disabled={!dirty}>{busy ? copy.saving : editor.enabled ? copy.saveLive : copy.save}</button>{editor.existing ? <button type="button" className="button button-secondary" onClick={() => select(editor.name)}>{copy.reload}</button> : null}</div>
         </fieldset>
-        {history.length ? <details className="updates-history"><summary>{copy.history}</summary><ol>{history.map((version) => <li key={version.revision}><div><strong>r{version.revision} · {version.manifest.version}</strong><span>{version.manifest.channel} · {version.enabled ? copy.enabled : copy.disabled}</span><time dateTime={version.updatedAt}>{new Date(version.updatedAt).toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US')}</time><small>{copy.actor} {version.updatedBy}</small></div><button type="button" className="button button-secondary" disabled={busy} onClick={() => restore(version)}>{copy.loadHistory}</button></li>)}</ol></details> : null}
+        {history.length ? <details className="updates-history"><summary>{copy.history}</summary><ol>{history.map((version) => <li key={version.revision}><div><strong>r{version.revision} · {version.manifest.version}</strong><span>{version.enabled ? copy.enabled : copy.disabled}</span><time dateTime={version.updatedAt}>{new Date(version.updatedAt).toLocaleString(lang === 'zh' ? 'zh-CN' : 'en-US')}</time><small>{copy.actor} {version.updatedBy}</small></div><button type="button" className="button button-secondary" disabled={busy} onClick={() => restore(version)}>{copy.loadHistory}</button></li>)}</ol></details> : null}
       </form> : <p className="updates-empty">{copy.select}</p>}
     </div>
   </article>;
