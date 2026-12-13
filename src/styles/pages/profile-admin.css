@@ -151,6 +151,19 @@
   font-weight: 800;
 }
 
+.account-security {
+  display: grid;
+  gap: 18px;
+}
+
+.account-security > .button {
+  justify-self: start;
+}
+
+.profile-dashboard > .usage-summary-card {
+  grid-column: 1 / -1;
+}
+
 .usage-summary-card {
   display: grid;
   gap: 18px;

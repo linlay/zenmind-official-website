@@ -335,6 +335,9 @@ export const en = {
       show: 'Show', hide: 'Hide', current: 'Current password', newPassword: 'New password',
       rule: 'Use 9–128 characters with at least two of uppercase letters, lowercase letters, digits and punctuation.',
       resetDone: 'Password reset. Sign in with your new password.',
+      passwordUnavailable: 'Unable to check your password status. Retry or contact support if this continues.',
+      retryPassword: 'Retry password check',
+      adminPasswordNotice: 'Administrator passwords are managed separately and cannot be changed here.',
       security: 'Account security', configured: 'Password set', unset: 'No password set',
       cancel: 'Cancel', saved: 'Password saved. Sign in again on your other devices.',
       errors: {
@@ -379,7 +382,6 @@ export const en = {
       trendsTitle: 'Last 7 days',
       providersTitle: 'Provider distribution',
       settingsTitle: 'Account settings',
-      settingsBody: 'Profile, login method, and security editing will open in a later version.',
       loginPromptTitle: 'Sign in required',
       loginPromptBody: 'Sign in to view your profile, account status, and usage overview.',
       signInCta: 'Go to login',

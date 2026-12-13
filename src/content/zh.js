@@ -333,6 +333,9 @@ export const zh = {
       show: '显示', hide: '隐藏', current: '原密码', newPassword: '新密码',
       rule: '9–128 个字符，至少包含大写字母、小写字母、数字、标点符号中的两类。',
       resetDone: '密码已重置，请使用新密码登录。',
+      passwordUnavailable: '暂时无法确认密码状态。请重新加载，若仍不可用，请联系支持。',
+      retryPassword: '重新加载密码状态',
+      adminPasswordNotice: '管理员密码由管理员单独维护，无法在个人主页修改。',
       security: '账号安全', configured: '已设置登录密码', unset: '尚未设置登录密码',
       cancel: '取消', saved: '密码已保存，其他设备需重新登录。',
       errors: {
@@ -377,7 +380,6 @@ export const zh = {
       trendsTitle: '近 7 天趋势',
       providersTitle: 'Provider 分布',
       settingsTitle: '账号设置',
-      settingsBody: '个人资料、登录方式和安全设置会在后续版本开放编辑。',
       loginPromptTitle: '请先登录',
       loginPromptBody: '登录后可以查看个人主页、账号状态和用量概览。',
       signInCta: '前往登录',

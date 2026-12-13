@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { CredentialForm } from '../../shared/components/CredentialForm';
 import { Link } from 'react-router-dom';
 import { languages } from '../../content';
+import { isAdminUser } from '../../shared/auth';
+import { CredentialForm } from '../../shared/components/CredentialForm';
 import { Icon } from '../../shared/components/Icon';
 import { PageHeader } from '../../shared/components/PageHeader';
 import { UsageMetricCard } from '../../shared/components/UsageMetricCard';
@@ -41,14 +42,27 @@ function AccountSecurity({ auth, lang }) {
   const [saved, setSaved] = useState(false);
   const copy = languages[lang].login;
   const { email, hasPassword } = auth.user;
-  if (typeof hasPassword !== 'boolean') return null;
+  const admin = isAdminUser(auth.user);
+  if (admin || typeof hasPassword !== 'boolean') {
+    return (
+      <article className="content-card account-security">
+        <h2>{copy.security}</h2>
+        <p role="status">{admin ? copy.adminPasswordNotice : copy.passwordUnavailable}</p>
+        {!admin && (
+          <button className="button button-secondary" type="button" onClick={auth.refresh}>
+            {copy.retryPassword}
+          </button>
+        )}
+      </article>
+    );
+  }
   const mode = hasPassword ? 'change' : 'set';
   return (
-    <article className="content-card profile-settings-card login-form account-security">
+    <article className="content-card login-form account-security">
       <h2>{copy.security}</h2>
       <div className="login-options">
         <span>{hasPassword ? copy.configured : copy.unset}</span>
-        <button className="auth-link" type="button" aria-expanded={open} onClick={() => {
+        <button className={open ? "auth-link" : "button button-primary"} type="button" aria-expanded={open} onClick={() => {
           setOpen(!open);
           setSaved(false);
         }}>{open ? copy.cancel : copy.actions[mode]}</button>
@@ -90,8 +104,9 @@ export function ProfilePage({ lang, auth }) {
   return (
     <section className="page-section profile-page">
       <PageHeader eyebrow={copy.profile.eyebrow} title={copy.profile.title} intro={copy.profile.intro} />
-      <div className="profile-dashboard" data-reveal>
+      <div className="profile-dashboard">
         <AccountOverview lang={lang} user={user} />
+        <AccountSecurity auth={auth} lang={lang} />
 
         <article className="content-card usage-summary-card">
           <div className="profile-section-top">
@@ -112,10 +127,8 @@ export function ProfilePage({ lang, auth }) {
         <UsagePlaceholderChart title={copy.profile.trendsTitle} copy={copy} />
         <UsagePlaceholderChart title={copy.profile.providersTitle} copy={copy} />
 
-        <AccountSecurity auth={auth} lang={lang} />
         <article className="content-card profile-settings-card">
           <h2>{copy.profile.settingsTitle}</h2>
-          <p>{copy.profile.settingsBody}</p>
           <div className="profile-actions">
             <Link className="button button-primary" to={pathFor(lang, 'download')}>
               <Icon type="download" />
