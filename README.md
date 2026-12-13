@@ -48,7 +48,7 @@ npm run build
 
 构建产物输出到 `dist/`。
 
-登录页默认通过 `VITE_API_BASE=/api` 调用后端。容器部署时，项目内的 nginx 会把普通 `/api` 代理到共享 Docker 网络里的 `zenmind-official-server:8080`。Google、邮箱验证码和 Desktop Broker 均走官网第一方认证；`/api/auth/sso/session` 的 authentik forward-auth 只在兼容观察期作为回滚桥保留。
+登录页默认通过 `VITE_API_BASE=/api` 调用后端。容器部署时，项目内的 nginx 会把普通 `/api` 代理到共享 Docker 网络里的 `zenmind-official-server:8080`。邮箱密码、Google、邮箱验证码和 Desktop Broker 均走官网第一方认证；`/api/auth/sso/session` 的 authentik forward-auth 只在兼容观察期作为回滚桥保留。
 
 生产 canonical host 是 `www.zenmind.cc`。裸域 `zenmind.cc` 只作为入口保留，nginx 会用 `308` 跳转到 `https://www.zenmind.cc$request_uri`，使 host-only Session Cookie 和 OIDC Issuer 始终保持单一来源。
 

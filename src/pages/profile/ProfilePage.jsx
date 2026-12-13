@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { CredentialForm } from '../../shared/components/CredentialForm';
 import { Link } from 'react-router-dom';
 import { languages } from '../../content';
 import { Icon } from '../../shared/components/Icon';
@@ -30,6 +32,33 @@ function AccountOverview({ lang, user }) {
           <dd>{copy.login.signedIn}</dd>
         </div>
       </dl>
+    </article>
+  );
+}
+
+function AccountSecurity({ auth, lang }) {
+  const [open, setOpen] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const copy = languages[lang].login;
+  const { email, hasPassword } = auth.user;
+  if (typeof hasPassword !== 'boolean') return null;
+  const mode = hasPassword ? 'change' : 'set';
+  return (
+    <article className="content-card profile-settings-card login-form account-security">
+      <h2>{copy.security}</h2>
+      <div className="login-options">
+        <span>{hasPassword ? copy.configured : copy.unset}</span>
+        <button className="auth-link" type="button" aria-expanded={open} onClick={() => {
+          setOpen(!open);
+          setSaved(false);
+        }}>{open ? copy.cancel : copy.actions[mode]}</button>
+      </div>
+      {open && <CredentialForm lang={lang} mode={mode} email={email} onSuccess={(user) => {
+        auth.setUser(user);
+        setSaved(true);
+        setOpen(false);
+      }} />}
+      {saved && <p className="login-hint" role="status">{copy.saved}</p>}
     </article>
   );
 }
@@ -83,6 +112,7 @@ export function ProfilePage({ lang, auth }) {
         <UsagePlaceholderChart title={copy.profile.trendsTitle} copy={copy} />
         <UsagePlaceholderChart title={copy.profile.providersTitle} copy={copy} />
 
+        <AccountSecurity auth={auth} lang={lang} />
         <article className="content-card profile-settings-card">
           <h2>{copy.profile.settingsTitle}</h2>
           <p>{copy.profile.settingsBody}</p>

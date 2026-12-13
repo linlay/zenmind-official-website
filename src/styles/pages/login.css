@@ -234,3 +234,59 @@
   display: grid;
   gap: 18px;
 }
+
+.login-modes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-bottom: 1px solid var(--border);
+}
+
+.login-modes button,
+.auth-link {
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.login-modes button {
+  padding: 10px;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+}
+
+.login-modes button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: currentColor;
+}
+
+.auth-link:hover { text-decoration: underline; }
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.password-field { position: relative; }
+.password-field input { padding-right: 74px; }
+.password-field button {
+  position: absolute;
+  bottom: 0;
+  right: 14px;
+  height: 46px;
+}
+
+.password-rule {
+  margin-top: -8px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.password-rule[data-valid="true"] { color: var(--success); }
+.account-security .email-code-form { max-width: 440px; }
