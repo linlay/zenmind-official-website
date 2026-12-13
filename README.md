@@ -104,10 +104,9 @@ English:
 
 当前前端事实源集中在以下文件：
 
-- `src/site-data.js`
-  - 维护路由映射
-  - 维护官网文案
-- 维护 `externalLinks` 与 Desktop 平台静态文案
+- `src/content/site.js` 的 `brand` 统一维护品牌名、Logo 和 favicon。图片路径从 `public/` 根目录起算。更改后重新构建即可，版权年份随浏览器当前年份更新。
+- `src/content/zh.js` 和 `en.js` 维护双语内容。构建时用中文首页 SEO 生成默认 HTML，React 加载后根据页面和语言更新标题、描述及分享地址。产品介绍、独立错误页和图片中的品牌文字仍需单独校对。
+- `src/content/routes.js`、`links.js` 和 `installers.js` 分别维护路由、外链和安装说明。
 - `src/App.jsx`
   - 维护页面结构、路由映射与复用组件
 - `src/styles.css`
@@ -135,11 +134,11 @@ English:
 - `externalLinks.deployDocs`
 - `externalLinks.deployRepo`
 
-如果后续 deploy 的公开入口地址变化，只需修改 `src/site-data.js` 中对应常量。
+如果后续 deploy 的公开入口地址变化，只需修改 `src/content/links.js` 中对应常量。
 
 ## 6. 开发约定
 
-- 新增或修改官网文案时，优先更新 `src/site-data.js`
+- 新增或修改官网文案时，优先更新 `src/content/` 下对应的双语文件
 - 保持首页主导的信息结构，不再恢复独立 `Architecture` 页面
 - 官网只负责说明、引导、登录 UI 与官网容器入口；后端与发布脚本不要带回本仓库
 - 动效需兼容 `prefers-reduced-motion`

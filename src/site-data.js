@@ -1,4 +1,5 @@
 export {
+  brand,
   desktopInstallers,
   externalLinks,
   githubUrl,

@@ -1,14 +1,13 @@
 import { externalLinks, marketLinks } from './links';
-import { siteUrl } from './site';
+import { brand, siteUrl } from './site';
 
 export const en = {
     code: 'en',
     switchLabel: '中',
-    brandMark: 'ZenMind',
     seo: {
-      title: 'ZenMind | Desktop-first AI Agent Platform',
+      title: `${brand.name} | Desktop-first AI Agent Platform`,
       description:
-        'ZenMind is a Desktop-first AI agent platform for local services, web and mobile workflows, Chinese model ecosystems, and local sandboxes.',
+        `${brand.name} is a Desktop-first AI agent platform for local services, web and mobile workflows, Chinese model ecosystems, and local sandboxes.`,
       url: `${siteUrl}/en`,
     },
     nav: {
@@ -61,7 +60,7 @@ export const en = {
       plannedBadge: 'Planned',
       primaryCta: 'Read docs',
       downloadUnavailableTitle: 'No Desktop installer for this environment yet',
-      downloadUnavailableBody: 'You can still read the docs or browse the source to understand ZenMind Desktop, core services, and local sandboxing.',
+      downloadUnavailableBody: `You can still read the docs or browse the source to understand ${brand.name} Desktop, core services, and local sandboxing.`,
       featuresEyebrow: 'Core features',
       featuresTitle: 'Core capabilities at a glance',
       featuresIntro: 'A scan-friendly view of Desktop, Agent UI, models, sandboxes, and market capabilities.',
@@ -119,7 +118,7 @@ export const en = {
           mediaType: 'video',
         },
       ],
-      finalCtaTitle: 'Try ZenMind now',
+      finalCtaTitle: `Try ${brand.name} now`,
       finalCtaBody: 'Desktop-first AI Agent platform for local, web, and mobile workflows.',
       footerTagline: 'Desktop-first AI Agent platform for local, web, and mobile workflows.',
     },
@@ -218,12 +217,12 @@ export const en = {
     },
     download: {
       title: 'Download center',
-      intro: 'Choose your platform to install ZenMind Desktop.',
+      intro: `Choose your platform to install ${brand.name} Desktop.`,
       recommendation: {
         eyebrow: 'Recommended',
         titlePrefix: 'Recommended for',
         unavailableTitle: 'No installer is available for this platform yet',
-        unavailableBody: 'You can still read the docs or browse the source to understand how ZenMind Desktop runs.',
+        unavailableBody: `You can still read the docs or browse the source to understand how ${brand.name} Desktop runs.`,
         unknownLabel: 'Current system',
       },
       platformsTitle: 'Choose a platform',
@@ -239,17 +238,17 @@ export const en = {
       sourceCta: 'View source',
       desktop: {
         eyebrow: 'Desktop',
-        title: 'Download ZenMind Desktop',
+        title: `Download ${brand.name} Desktop`,
         intro: 'Install the desktop app to manage local services, agent runtime, logs, and health from one place.',
-        visualTitle: 'ZenMind Desktop',
+        visualTitle: `${brand.name} Desktop`,
         visualRows: ['Service center', 'Agent runtime', 'Local sandbox', 'Cross-client entry'],
       },
       mobile: {
         eyebrow: 'Mobile',
-        title: 'Download ZenMind Mobile',
+        title: `Download ${brand.name} Mobile`,
         intro: 'Mobile is planned and will continue to reuse AGW UI and the Desktop-first workflow.',
         status: 'Coming soon',
-        visualTitle: 'ZenMind Mobile',
+        visualTitle: `${brand.name} Mobile`,
         visualRows: ['Chat continuity', 'Task status', 'Mobile workflow'],
       },
     },
@@ -316,10 +315,10 @@ export const en = {
     },
     login: {
       eyebrow: 'Login',
-      title: 'Login to ZenMind',
-      intro: 'Continue through ZenMind unified authentication.',
-      portalTitle: 'Login to ZenMind',
-      portalBody: 'Continue through ZenMind unified authentication.',
+      title: `Login to ${brand.name}`,
+      intro: `Continue through ${brand.name} unified authentication.`,
+      portalTitle: `Login to ${brand.name}`,
+      portalBody: `Continue through ${brand.name} unified authentication.`,
       highlights: ['Unified SSO', 'Google and email code', 'Secure session'],
       formTitle: 'Email code sign-in',
       emailLabel: 'Email',
@@ -368,13 +367,13 @@ export const en = {
       providerLabel: 'Method',
       logout: 'Log out',
       sessionTitle: 'Secure sign-in',
-      sessionBody: 'ZenMind provides first-party authentication. Your session ID is stored in a secure HttpOnly session cookie.',
+      sessionBody: `${brand.name} provides first-party authentication. Your session ID is stored in a secure HttpOnly session cookie.`,
       errorFallback: 'Request failed. Please try again.',
     },
     profile: {
       eyebrow: 'Profile',
       title: 'Profile',
-      intro: 'View your account status, ZenMind usage overview, and model API consumption.',
+      intro: `View your account status, ${brand.name} usage overview, and model API consumption.`,
       accountTitle: 'Account overview',
       usageTitle: 'Model API usage',
       trendsTitle: 'Last 7 days',
@@ -483,7 +482,7 @@ export const en = {
     authFailure: {
       eyebrow: 'OAuth Failure',
       title: 'Google sign-in did not finish',
-      intro: 'Google authorization did not create a ZenMind session this time. You can try signing in again or return home.',
+      intro: `Google authorization did not create a ${brand.name} session this time. You can try signing in again or return home.`,
       status: 'Sign-in failed',
       reasonLabel: 'Error code',
       unknownReason: 'unknown',

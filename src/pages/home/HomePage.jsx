@@ -1,4 +1,4 @@
-import { languages } from '../../content';
+import { brand, languages } from '../../content';
 import { recordDownloadEvent } from '../../shared/download-tracking';
 import { useDesktopInstallers } from '../../shared/installers';
 import { useDetectedDesktopPlatform } from '../../shared/platform';
@@ -43,7 +43,7 @@ function HeroSection({ lang }) {
   return (
     <section className="hero home-hero">
       <div className="hero-copy" data-reveal>
-        <img className="hero-brand-logo" src="/zenmind-logo.svg" alt="" aria-hidden="true" />
+        <img className="hero-brand-logo" src={brand.logo} alt="" aria-hidden="true" />
         <h1>{copy.home.headline}</h1>
       </div>
       <div className="hero-actions" data-reveal>

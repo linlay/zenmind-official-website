@@ -1,14 +1,13 @@
 import { externalLinks, marketLinks } from './links';
-import { siteUrl } from './site';
+import { brand, siteUrl } from './site';
 
 export const zh = {
     code: 'zh-CN',
     switchLabel: 'EN',
-    brandMark: 'ZenMind',
     seo: {
-      title: 'ZenMind | Desktop-first AI Agent 平台',
+      title: `${brand.name} | Desktop-first AI Agent 平台`,
       description:
-        'ZenMind 是以 Desktop 为入口的 AI Agent 平台，连接本地服务、Web/移动端工作流、国产模型生态与本地沙箱。',
+        `${brand.name} 是以 Desktop 为入口的 AI Agent 平台，连接本地服务、Web/移动端工作流、国产模型生态与本地沙箱。`,
       url: siteUrl,
     },
     nav: {
@@ -61,7 +60,7 @@ export const zh = {
       plannedBadge: '规划中',
       primaryCta: '查看文档',
       downloadUnavailableTitle: '当前环境暂未提供 Desktop 安装包',
-      downloadUnavailableBody: '你仍然可以查看文档或源码，了解 ZenMind Desktop、核心服务和本地沙箱的运行方式。',
+      downloadUnavailableBody: `你仍然可以查看文档或源码，了解 ${brand.name} Desktop、核心服务和本地沙箱的运行方式。`,
       featuresEyebrow: '核心功能',
       featuresTitle: '核心能力一眼看懂',
       featuresIntro: '把原来偏长的功能叙事压缩成更易扫描的能力入口：Desktop、Agent UI、模型、沙箱和市场。',
@@ -119,7 +118,7 @@ export const zh = {
           mediaType: 'video',
         },
       ],
-      finalCtaTitle: '立即试用 ZenMind',
+      finalCtaTitle: `立即试用 ${brand.name}`,
       finalCtaBody: '面向桌面、本地服务与多端工作流的 AI Agent 平台。',
       footerTagline: '面向桌面、本地服务与多端工作流的 AI Agent 平台。',
     },
@@ -217,12 +216,12 @@ export const zh = {
     },
     download: {
       title: '下载中心',
-      intro: '选择你的平台下载安装 ZenMind Desktop',
+      intro: `选择你的平台下载安装 ${brand.name} Desktop`,
       recommendation: {
         eyebrow: '推荐下载',
         titlePrefix: '推荐下载',
         unavailableTitle: '当前平台暂未开放安装包',
-        unavailableBody: '你仍然可以查看文档或源码，了解 ZenMind Desktop 的安装与运行方式。',
+        unavailableBody: `你仍然可以查看文档或源码，了解 ${brand.name} Desktop 的安装与运行方式。`,
         unknownLabel: '当前系统',
       },
       platformsTitle: '选择平台',
@@ -238,17 +237,17 @@ export const zh = {
       sourceCta: '查看源码',
       desktop: {
         eyebrow: 'Desktop',
-        title: '下载 ZenMind 桌面版',
+        title: `下载 ${brand.name} 桌面版`,
         intro: '安装桌面版后统一管理本地服务、Agent 运行时、日志与健康状态。',
-        visualTitle: 'ZenMind Desktop',
+        visualTitle: `${brand.name} Desktop`,
         visualRows: ['服务中心', 'Agent 运行时', '本地沙箱', '跨端入口'],
       },
       mobile: {
         eyebrow: 'Mobile',
-        title: '下载 ZenMind 移动版',
+        title: `下载 ${brand.name} 移动版`,
         intro: '移动端正在规划中，将继续复用 AGW UI 协议与 Desktop-first 工作流。',
         status: '敬请期待',
-        visualTitle: 'ZenMind Mobile',
+        visualTitle: `${brand.name} Mobile`,
         visualRows: ['对话续接', '任务状态', '移动工作流'],
       },
     },
@@ -314,10 +313,10 @@ export const zh = {
     },
     login: {
       eyebrow: 'Login',
-      title: '登录 ZenMind',
-      intro: '通过 ZenMind 统一认证继续。',
-      portalTitle: '登录 ZenMind',
-      portalBody: '通过 ZenMind 统一认证继续。',
+      title: `登录 ${brand.name}`,
+      intro: `通过 ${brand.name} 统一认证继续。`,
+      portalTitle: `登录 ${brand.name}`,
+      portalBody: `通过 ${brand.name} 统一认证继续。`,
       highlights: ['统一 SSO', 'Google 与邮箱验证码', '安全会话'],
       formTitle: '邮箱验证码登录',
       emailLabel: '邮箱',
@@ -366,13 +365,13 @@ export const zh = {
       providerLabel: '登录方式',
       logout: '退出登录',
       sessionTitle: '安全登录',
-      sessionBody: 'ZenMind 直接提供统一认证。会话标识保存在安全的 HttpOnly Cookie 中。',
+      sessionBody: `${brand.name} 直接提供统一认证。会话标识保存在安全的 HttpOnly Cookie 中。`,
       errorFallback: '请求失败，请稍后重试。',
     },
     profile: {
       eyebrow: 'Profile',
       title: '个人主页',
-      intro: '查看你的账号状态、ZenMind 使用概览和模型 API 消耗。',
+      intro: `查看你的账号状态、${brand.name} 使用概览和模型 API 消耗。`,
       accountTitle: '账号概览',
       usageTitle: '模型 API 用量',
       trendsTitle: '近 7 天趋势',
@@ -481,7 +480,7 @@ export const zh = {
     authFailure: {
       eyebrow: 'OAuth Failure',
       title: 'Google 登录未完成',
-      intro: '这次 Google 授权没有成功建立 ZenMind 会话。你可以重新登录，或先返回首页。',
+      intro: `这次 Google 授权没有成功建立 ${brand.name} 会话。你可以重新登录，或先返回首页。`,
       status: '登录失败',
       reasonLabel: '错误码',
       unknownReason: 'unknown',

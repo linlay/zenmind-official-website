@@ -1,4 +1,4 @@
-import { externalLinks, languages } from '../../content';
+import { brand, externalLinks, languages } from '../../content';
 import { marketHrefFor, pathFor } from '../routing';
 
 const footerSiteLinks = ['documents', 'download', 'news'];
@@ -26,7 +26,7 @@ export function Footer({ lang }) {
     <footer className="site-footer">
       <div className="footer-bar">
         <a className="footer-brand" href={pathFor(lang, 'home')}>
-          ZenMind
+          {brand.name}
         </a>
         <nav className="footer-links" aria-label={copy.footer.siteLinks}>
           {footerLinks.map((link) => (
@@ -40,7 +40,7 @@ export function Footer({ lang }) {
             </a>
           ))}
         </nav>
-        <p className="footer-copyright">&copy; 2026 ZenMind</p>
+        <p className="footer-copyright">&copy; {new Date().getFullYear()} {brand.name}</p>
       </div>
     </footer>
   );

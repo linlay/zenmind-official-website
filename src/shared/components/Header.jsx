@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { githubUrl, languages } from '../../content';
+import { brand, githubUrl, languages } from '../../content';
 import { alternatePath, marketHrefFor, pathFor } from '../routing';
 import { AccountMenu } from './AccountMenu';
 import { Icon } from './Icon';
@@ -20,8 +20,8 @@ export function Header({ lang, pageKey, theme, auth }) {
   return (
     <header className="site-header">
       <NavLink className="brand" to={pathFor(lang, 'home')}>
-        <img className="brand-logo" src="/zenmind-logo.svg" alt="" />
-        <span>{copy.brandMark}</span>
+        <img className="brand-logo" src={brand.logo} alt="" />
+        <span>{brand.name}</span>
       </NavLink>
 
       <nav className="site-nav" aria-label="Primary navigation">

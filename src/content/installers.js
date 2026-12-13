@@ -1,3 +1,5 @@
+import { brand } from './site';
+
 export const desktopInstallerPlatforms = [
   {
     key: 'mac',
@@ -7,14 +9,14 @@ export const desktopInstallerPlatforms = [
       button: '下载 macOS 版',
       summary: '适用于 Apple Silicon Mac 的 DMG 安装包',
       meta: ['DMG 安装包', 'arm64', '约 160 MB'],
-      note: '打开 .dmg 后将 ZenMind 拖入“应用程序”文件夹。',
+      note: `打开 .dmg 后将 ${brand.name} 拖入“应用程序”文件夹。`,
     },
     en: {
       label: 'macOS',
       button: 'Download for macOS',
       summary: 'DMG installer for Apple Silicon Macs.',
       meta: ['DMG installer', 'arm64', 'about 160 MB'],
-      note: 'Open the .dmg and drag ZenMind into Applications.',
+      note: `Open the .dmg and drag ${brand.name} into Applications.`,
     },
   },
   {
