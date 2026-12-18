@@ -1,9 +1,9 @@
-export { brand, siteUrl } from './site';
-export { externalLinks, githubUrl, marketLinks } from './links';
-export { routeMap } from './routes';
-export { desktopInstallerPlatforms, desktopInstallers } from './installers';
+export { brand, externalLoginPath, siteUrl } from './site.js';
+export { externalLinks, githubUrl, marketLinks } from './links.js';
+export { routeMap } from './routes.js';
+export { desktopInstallerPlatforms, desktopInstallers, plannedPlatforms } from './installers.js';
 
-import { zh } from './zh';
-import { en } from './en';
+import { zh } from './zh.js';
+import { en } from './en.js';
 
 export const languages = { zh, en };

@@ -1,5 +1,6 @@
-import { externalLinks, marketLinks } from './links';
-import { brand, siteUrl } from './site';
+import { externalLinks, marketLinks } from './links.js';
+import { brand, siteUrl } from './site.js';
+import { routeMap } from './routes.js';
 
 export const zh = {
     code: 'zh-CN',
@@ -54,7 +55,7 @@ export const zh = {
       eyebrow: 'Desktop-first AI Agent Platform',
       headline: '让智能体在你的桌面持续工作',
       heroIntro:
-        'ZenMind 将桌面端、本地服务、模型连接与沙箱环境组织成一个可控工作台，让长期任务、文档处理和 Agent 执行过程可见、可控、可复盘。',
+        `${brand.name} 将桌面端、本地服务、模型连接与沙箱环境组织成一个可控工作台，让长期任务、文档处理和 Agent 执行过程可见、可控、可复盘。`,
       downloadMenuTitle: '选择版本下载桌面端',
       currentDeviceBadge: '当前设备',
       plannedBadge: '规划中',
@@ -92,7 +93,7 @@ export const zh = {
         },
       ],
       workflow: {
-        eyebrow: 'ZenMind Workflow',
+        eyebrow: `${brand.name} Workflow`,
         title: '把桌面、模型和沙箱\n连成一个工作流',
         intro: '少讲概念，先看一条任务如何启动、执行和接管。',
         panelTitle: '从桌面启动，到任务持续执行',
@@ -132,34 +133,32 @@ export const zh = {
       docSections: [
         {
           title: '快速上手',
-          intro: '面向第一次进入 ZenMind 的用户，覆盖下载、登录、个人主页与常见问题。',
+          intro: `面向第一次进入 ${brand.name} 的用户，覆盖下载、登录、个人主页与常见问题。`,
           cards: [
             {
               title: '下载安装',
               body: '按平台选择桌面端安装包，了解 macOS、Windows 与 Linux 的当前可用状态。',
               audience: '新用户',
               status: 'ready',
-              href: '/download',
+              href: routeMap.zh.download,
             },
             {
               title: '登录与个人主页',
-              body: '使用邮箱密码、验证码或 Google 登录，登录后从头部账号菜单打开个人主页。',
+              body: '登录后，从页面顶部的账号菜单打开个人主页，查看或修改账号信息。',
               audience: '账号用户',
               status: 'preview',
-              href: '/profile',
+              href: routeMap.zh.profile,
             },
             {
               title: 'FAQ 与隐私',
               body: '查看官网公开问题、数据边界和隐私说明，适合作为上线前的基础说明入口。',
               audience: '所有用户',
-              status: 'ready',
-              href: '/faq',
             },
           ],
         },
         {
           title: '产品能力',
-          intro: '说明 ZenMind Desktop、模型生态和跨端方向，帮助用户理解产品边界。',
+          intro: `说明 ${brand.name} Desktop、模型生态和跨端方向，帮助用户理解产品边界。`,
           cards: [
             {
               title: 'Desktop 工作台',
@@ -254,7 +253,7 @@ export const zh = {
     news: {
       eyebrow: 'News',
       title: '新闻',
-      intro: '这里同时展示 ZenMind 产品动态和 AI 行业观察。产品动态来自官网路线，行业观察链接到官方来源，不做实时新闻抓取。',
+      intro: `这里同时展示 ${brand.name} 产品动态和 AI 行业观察。产品动态来自官网路线，行业观察链接到官方来源，不做实时新闻抓取。`,
       productTitle: '产品动态',
       productIntro: '围绕官网、桌面端、账号入口和能力市场的公开进展。',
       industryTitle: 'AI 行业观察',
@@ -317,7 +316,7 @@ export const zh = {
       intro: `通过 ${brand.name} 统一认证继续。`,
       portalTitle: `登录 ${brand.name}`,
       portalBody: `通过 ${brand.name} 统一认证继续。`,
-      highlights: ['统一 SSO', 'Google 与邮箱验证码', '安全会话'],
+      highlights: ['统一 SSO', '邮箱验证码', '安全会话'],
       formTitle: '邮箱验证码登录',
       emailLabel: '邮箱',
       codeLabel: '6 位验证码',
@@ -352,7 +351,7 @@ export const zh = {
       adminLoginTitle: '管理员密码登录',
       adminLoginSummary: '已有管理员账号可继续使用密码登录。',
       submit: '管理员登录',
-      googleSubmit: '使用 Google 登录',
+      externalSubmit: '使用 Google 登录',
       ssoSubmit: '使用统一认证登录',
       submitting: '处理中',
       sendingCode: '发送中',
@@ -480,13 +479,13 @@ export const zh = {
       activityTitle: '最近活动',
     },
     authFailure: {
-      eyebrow: 'OAuth Failure',
-      title: 'Google 登录未完成',
-      intro: `这次 Google 授权没有成功建立 ${brand.name} 会话。你可以重新登录，或先返回首页。`,
+      eyebrow: 'Sign-in',
+      title: '登录未完成',
+      intro: `未能登录 ${brand.name}。你可以重试，或先返回首页。`,
       status: '登录失败',
       reasonLabel: '错误码',
       unknownReason: 'unknown',
-      reasonHelp: '如果连续出现同一个错误码，请联系管理员检查 Google OAuth 配置和服务端日志。',
+      reasonHelp: '如果反复遇到同一个错误，请将上方错误码提供给管理员。',
       loginCta: '返回登录',
       homeCta: '返回首页',
     },

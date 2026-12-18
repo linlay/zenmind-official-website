@@ -1,5 +1,6 @@
-import { externalLinks, marketLinks } from './links';
-import { brand, siteUrl } from './site';
+import { externalLinks, marketLinks } from './links.js';
+import { brand, siteUrl } from './site.js';
+import { routeMap } from './routes.js';
 
 export const en = {
     code: 'en',
@@ -8,7 +9,7 @@ export const en = {
       title: `${brand.name} | Desktop-first AI Agent Platform`,
       description:
         `${brand.name} is a Desktop-first AI agent platform for local services, web and mobile workflows, Chinese model ecosystems, and local sandboxes.`,
-      url: `${siteUrl}/en`,
+      url: `${siteUrl}${routeMap.en.home}`,
     },
     nav: {
       home: 'Home',
@@ -54,7 +55,7 @@ export const en = {
       eyebrow: 'Desktop-first AI Agent Platform',
       headline: 'Let AI agents keep working on your desktop',
       heroIntro:
-        'ZenMind organizes the desktop app, local services, model connections, and sandbox environments into a controllable workspace where long-running tasks, document work, and agent execution stay visible, controllable, and reviewable.',
+        `${brand.name} organizes the desktop app, local services, model connections, and sandbox environments into a controllable workspace where long-running tasks, document work, and agent execution stay visible, controllable, and reviewable.`,
       downloadMenuTitle: 'Choose a desktop version',
       currentDeviceBadge: 'Current device',
       plannedBadge: 'Planned',
@@ -92,7 +93,7 @@ export const en = {
         },
       ],
       workflow: {
-        eyebrow: 'ZenMind Workflow',
+        eyebrow: `${brand.name} Workflow`,
         title: 'Connect desktop, models, and sandboxes\ninto one workflow',
         intro: 'Less concept, more task flow: see how a task starts, runs, and stays controllable.',
         panelTitle: 'Start from desktop, keep tasks running',
@@ -133,34 +134,32 @@ export const en = {
       docSections: [
         {
           title: 'Get started',
-          intro: 'For first-time ZenMind users: download, login, profile, and public FAQ.',
+          intro: `For first-time ${brand.name} users: download, login, profile, and public FAQ.`,
           cards: [
             {
               title: 'Download and install',
               body: 'Choose the desktop installer for your platform and review the current macOS, Windows, and Linux status.',
               audience: 'New users',
               status: 'ready',
-              href: '/en/download',
+              href: routeMap.en.download,
             },
             {
               title: 'Login and profile',
-              body: 'Sign in with a password, email code or Google, then open your profile from the account menu in a new tab.',
+              body: 'Sign in and open your profile from the account menu to review or update your account details.',
               audience: 'Account users',
               status: 'preview',
-              href: '/en/profile',
+              href: routeMap.en.profile,
             },
             {
               title: 'FAQ and privacy',
               body: 'Review public questions, data boundaries, and privacy notes before rollout.',
               audience: 'All users',
-              status: 'ready',
-              href: '/en/faq',
             },
           ],
         },
         {
           title: 'Product capabilities',
-          intro: 'Understand ZenMind Desktop, model support, and cross-client direction.',
+          intro: `Understand ${brand.name} Desktop, model support, and cross-client direction.`,
           cards: [
             {
               title: 'Desktop workspace',
@@ -256,7 +255,7 @@ export const en = {
       eyebrow: 'News',
       title: 'News',
       intro:
-        'Product updates and AI industry observations in one place. Product updates follow the ZenMind roadmap; industry observations link to official sources instead of live news scraping.',
+        `Product updates and AI industry observations in one place. Product updates follow the ${brand.name} roadmap; industry observations link to official sources instead of live news scraping.`,
       productTitle: 'Product updates',
       productIntro: 'Public progress around the website, desktop app, account entry, and capability market.',
       industryTitle: 'AI industry observations',
@@ -319,7 +318,7 @@ export const en = {
       intro: `Continue through ${brand.name} unified authentication.`,
       portalTitle: `Login to ${brand.name}`,
       portalBody: `Continue through ${brand.name} unified authentication.`,
-      highlights: ['Unified SSO', 'Google and email code', 'Secure session'],
+      highlights: ['Unified SSO', 'Email code', 'Secure session'],
       formTitle: 'Email code sign-in',
       emailLabel: 'Email',
       codeLabel: '6-digit code',
@@ -354,7 +353,7 @@ export const en = {
       adminLoginTitle: 'Admin password login',
       adminLoginSummary: 'Existing administrator accounts can still use password login.',
       submit: 'Admin login',
-      googleSubmit: 'Continue with Google',
+      externalSubmit: 'Continue with Google',
       ssoSubmit: 'Continue with unified SSO',
       submitting: 'Working',
       sendingCode: 'Sending',
@@ -482,13 +481,13 @@ export const en = {
       activityTitle: 'Recent activity',
     },
     authFailure: {
-      eyebrow: 'OAuth Failure',
-      title: 'Google sign-in did not finish',
-      intro: `Google authorization did not create a ${brand.name} session this time. You can try signing in again or return home.`,
+      eyebrow: 'Sign-in',
+      title: 'Sign-in did not finish',
+      intro: `We couldn’t sign you in to ${brand.name}. You can try again or return home.`,
       status: 'Sign-in failed',
       reasonLabel: 'Error code',
       unknownReason: 'unknown',
-      reasonHelp: 'If the same error code keeps appearing, ask an administrator to check Google OAuth settings and server logs.',
+      reasonHelp: 'If the same error keeps appearing, share the code above with your administrator.',
       loginCta: 'Back to login',
       homeCta: 'Back home',
     },

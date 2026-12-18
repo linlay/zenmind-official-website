@@ -8,6 +8,28 @@ import { ThemeSegment } from './ThemeSegment';
 
 const navOrder = ['home', 'documents', 'news', 'market', 'download'];
 
+function NavigationLinks({ lang, className, onClick }) {
+  const { nav } = languages[lang];
+  const external = { market: marketHrefFor(lang) };
+  return navOrder.map((key) =>
+    external[key] ? (
+      <a className={className} href={external[key]} key={key} onClick={onClick} rel="noreferrer" target="_blank">
+        {nav[key]}
+      </a>
+    ) : (
+      <NavLink
+        key={key}
+        className={({ isActive }) => `${className}${isActive ? ' is-active' : ''}`}
+        end={key === 'home'}
+        onClick={onClick}
+        to={pathFor(lang, key)}
+      >
+        {nav[key]}
+      </NavLink>
+    ),
+  );
+}
+
 export function Header({ lang, pageKey, theme, auth }) {
   const copy = languages[lang];
   const [menuOpen, setMenuOpen] = useState(false);
@@ -25,22 +47,7 @@ export function Header({ lang, pageKey, theme, auth }) {
       </NavLink>
 
       <nav className="site-nav" aria-label="Primary navigation">
-        {navOrder.map((key) =>
-          key === 'market' ? (
-            <a className="nav-link" href={marketHrefFor(lang)} key={key} rel="noreferrer" target="_blank">
-              {copy.nav[key]}
-            </a>
-          ) : (
-            <NavLink
-              key={key}
-              className={({ isActive }) => `nav-link${isActive ? ' is-active' : ''}`}
-              end={key === 'home'}
-              to={pathFor(lang, key)}
-            >
-              {copy.nav[key]}
-            </NavLink>
-          ),
-        )}
+        <NavigationLinks lang={lang} className="nav-link" />
       </nav>
 
       <div className="header-actions">
@@ -62,29 +69,7 @@ export function Header({ lang, pageKey, theme, auth }) {
       </div>
 
       <div className={`mobile-nav${menuOpen ? ' is-open' : ''}`} id="mobile-menu" hidden={!menuOpen}>
-        {navOrder.map((key) =>
-          key === 'market' ? (
-            <a
-              className="mobile-link"
-              href={marketHrefFor(lang)}
-              key={key}
-              onClick={() => setMenuOpen(false)}
-              rel="noreferrer"
-              target="_blank"
-            >
-              {copy.nav[key]}
-            </a>
-          ) : (
-            <NavLink
-              key={key}
-              className={({ isActive }) => `mobile-link${isActive ? ' is-active' : ''}`}
-              end={key === 'home'}
-              to={pathFor(lang, key)}
-            >
-              {copy.nav[key]}
-            </NavLink>
-          ),
-        )}
+        <NavigationLinks lang={lang} className="mobile-link" onClick={() => setMenuOpen(false)} />
         {auth.user ? (
           <>
             <a

@@ -5,7 +5,8 @@ export function pathFor(lang, key) {
 }
 
 export function alternatePath(lang, key) {
-  return lang === 'zh' ? routeMap.en[key] : routeMap.zh[key];
+  const alternate = Object.keys(routeMap).find((code) => code !== lang);
+  return pathFor(alternate || lang, key);
 }
 
 export function marketHrefFor(lang) {

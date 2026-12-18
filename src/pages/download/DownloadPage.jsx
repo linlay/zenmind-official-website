@@ -1,96 +1,13 @@
-import { languages } from '../../content';
+import { languages, plannedPlatforms } from '../../content';
 import { recordDownloadEvent, useDownloadTotals } from '../../shared/download-tracking';
 import { useDesktopInstallers } from '../../shared/installers';
 import { useDetectedDesktopPlatform } from '../../shared/platform';
 import { Icon } from '../../shared/components/Icon';
 import { PageHeader } from '../../shared/components/PageHeader';
 
-const platformLogoSrc = {
-  mac: '/platform-logos/macos.png',
-  windows: '/platform-logos/windows.png',
-  linux: '/platform-logos/linux.png',
-  ios: '/platform-logos/ios.png',
-  android: '/platform-logos/android.png',
-};
-
-const platformOrder = ['windows', 'mac', 'linux', 'ios', 'android'];
-const countedPlatformKeys = new Set(['windows', 'mac']);
-
-const platformSupport = {
-  zh: {
-    mac: '支持 macOS 10.12 及以上设备',
-    windows: '支持 Windows 11 / 10 / 8 / 7 等系统',
-    linux: 'Linux 桌面端开发中',
-    ios: 'iOS 移动端开发中',
-    android: 'Android 移动端开发中',
-  },
-  en: {
-    mac: 'Supports macOS 10.12 and later',
-    windows: 'Supports Windows 11 / 10 / 8 / 7',
-    linux: 'Linux desktop is in development',
-    ios: 'iOS app is in development',
-    android: 'Android app is in development',
-  },
-};
-
-const plannedPlatforms = [
-  {
-    key: 'linux',
-    name: 'Linux',
-    available: false,
-    version: null,
-    zh: {
-      label: 'Linux',
-      button: 'Linux 版暂未开放',
-      summary: 'Desktop 安装包暂未提供 Linux 版本',
-      meta: ['Desktop 包规划中', '可查看文档', '可访问源码'],
-      note: '当前 Desktop 打包目标为 macOS DMG 与 Windows NSIS。',
-    },
-    en: {
-      label: 'Linux',
-      button: 'Linux build not available yet',
-      summary: 'A Linux Desktop installer is not available yet.',
-      meta: ['Desktop package planned', 'docs available', 'source available'],
-      note: 'Current Desktop packaging targets are macOS DMG and Windows NSIS.',
-    },
-  },
-  {
-    key: 'ios',
-    name: 'iOS',
-    available: false,
-    version: null,
-    zh: {
-      label: 'iOS',
-      summary: '移动端安装包正在开发中',
-      button: '开发中',
-    },
-    en: {
-      label: 'iOS',
-      summary: 'Mobile installer is in development.',
-      button: 'In development',
-    },
-  },
-  {
-    key: 'android',
-    name: 'Android',
-    available: false,
-    version: null,
-    zh: {
-      label: 'Android',
-      summary: '移动端安装包正在开发中',
-      button: '开发中',
-    },
-    en: {
-      label: 'Android',
-      summary: 'Mobile installer is in development.',
-      button: 'In development',
-    },
-  },
-];
-
 function formatDownloadCount(lang, total) {
   const copy = languages[lang].download;
-  const locale = lang === 'zh' ? 'zh-CN' : 'en';
+  const locale = languages[lang].code;
   const value = new Intl.NumberFormat(locale).format(Number(total || 0));
   return `${copy.downloadedCountPrefix}${value}${copy.downloadedCountSuffix}`;
 }
@@ -98,7 +15,7 @@ function formatDownloadCount(lang, total) {
 function PlatformDownloadCard({ platform, lang, recommended = false, downloadTotal = null, onDownload }) {
   const copy = languages[lang];
   const localized = platform[lang];
-  const showDownloadTotal = countedPlatformKeys.has(platform.key) && downloadTotal !== null;
+  const showDownloadTotal = downloadTotal !== null;
   const status = platform.available ? 'ready' : platform.loading ? 'loading' : platform.maintenance ? 'maintenance' : 'soon';
   const unavailableLabel = platform.loading
     ? copy.download.loadingBadge
@@ -109,7 +26,7 @@ function PlatformDownloadCard({ platform, lang, recommended = false, downloadTot
     ? copy.download.loadingBody
     : platform.maintenance
       ? copy.download.maintenanceBody
-      : platformSupport[lang][platform.key];
+      : localized.support;
   const unavailableClass = platform.loading || platform.maintenance ? 'is-unavailable' : 'is-planned';
   const content = (
     <>
@@ -122,7 +39,7 @@ function PlatformDownloadCard({ platform, lang, recommended = false, downloadTot
         <img
           alt=""
           className={`platform-logo platform-logo-${platform.key}`}
-          src={platformLogoSrc[platform.key]}
+          src={platform.logo}
         />
         <h2>{localized.label}</h2>
         {showDownloadTotal ? (
@@ -175,15 +92,14 @@ export function DownloadPage({ lang }) {
   const catalogUnavailable = Boolean(installerError);
   const desktopInstallers = installers.map((installer) => ({
     ...installer,
+    downloadTotal: totals[installer.key] || 0,
     loading: loading && !installer.available,
     maintenance: !loading && (catalogUnavailable || !installer.available),
   }));
   const recommendedInstaller = desktopInstallers.find(
     (installer) => installer.available && installer.key === detectedPlatform,
   );
-  const downloadPlatforms = [...desktopInstallers, ...plannedPlatforms].sort(
-    (left, right) => platformOrder.indexOf(left.key) - platformOrder.indexOf(right.key),
-  );
+  const downloadPlatforms = [...desktopInstallers, ...plannedPlatforms];
 
   const handleInstallerDownload = (installerKey, version) => {
     incrementLocalTotal(installerKey);
@@ -202,7 +118,7 @@ export function DownloadPage({ lang }) {
                 key={platform.key}
                 lang={lang}
                 platform={platform}
-                downloadTotal={countedPlatformKeys.has(platform.key) ? totals[platform.key] || 0 : null}
+                downloadTotal={platform.downloadTotal}
                 recommended={platform.key === recommendedInstaller?.key}
                 onDownload={handleInstallerDownload}
               />

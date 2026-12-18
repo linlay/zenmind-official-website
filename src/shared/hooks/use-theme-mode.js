@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
+import { brand } from '../../content/site';
 
 export const themeModes = ['auto', 'light', 'dark'];
-const themeStorageKey = 'zenmind:theme';
+const { themeStorageKey } = brand;
 
 function resolveTheme(mode) {
   if (mode === 'light' || mode === 'dark') {
@@ -21,7 +22,8 @@ function applyThemeMode(mode) {
 
   const themeColor = document.querySelector('meta[name="theme-color"]');
   if (themeColor) {
-    themeColor.setAttribute('content', resolvedTheme === 'dark' ? '#08090c' : '#f7f7f4');
+    const background = getComputedStyle(root).getPropertyValue('--bg').trim();
+    if (background) themeColor.setAttribute('content', background);
   }
 }
 

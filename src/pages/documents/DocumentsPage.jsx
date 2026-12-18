@@ -17,14 +17,18 @@ function DocSection({ section, copy }) {
           <article className="content-card doc-card" key={card.title}>
             <div className="doc-card-top">
               <span className="card-kicker">{card.audience}</span>
-              <span className={`status-pill status-${card.status}`}>{statusLabel(card.status, copy)}</span>
+              {card.status && (
+                <span className={`status-pill status-${card.status}`}>{statusLabel(card.status, copy)}</span>
+              )}
             </div>
             <h2>{card.title}</h2>
             <p>{card.body}</p>
-            <CardActionLink external={card.external} href={card.href}>
-              {copy.documents.actionLabel}
-              <Icon type="arrow" />
-            </CardActionLink>
+            {card.href && (
+              <CardActionLink external={card.external} href={card.href}>
+                {copy.documents.actionLabel}
+                <Icon type="arrow" />
+              </CardActionLink>
+            )}
           </article>
         ))}
       </div>

@@ -45,7 +45,7 @@ function App() {
   const auth = useAuthSession();
   const routes = useMemo(
     () =>
-      ['zh', 'en'].flatMap((lang) =>
+      Object.keys(routeMap).flatMap((lang) =>
         routeOrder.map((key) => ({
           path: routeMap[lang][key],
           lang,
@@ -66,7 +66,7 @@ function App() {
             element={<RoutedPage auth={auth} lang={route.lang} pageKey={route.key} theme={theme} />}
           />
         ))}
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to={routeMap.zh.home} replace />} />
       </Routes>
     </>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { languages } from '../../content';
+import { externalLoginPath, languages } from '../../content';
 import { apiBase } from '../../shared/api';
 import { CredentialForm } from '../../shared/components/CredentialForm';
 import { Icon } from '../../shared/components/Icon';
@@ -65,7 +65,7 @@ export function LoginPage({ lang, auth }) {
   }
   const returnTo = useMemo(() => safeReturnTo(new URLSearchParams(window.location.search).get('return_to')), []);
 
-  const googleURL = `${apiBase}/auth/google/start?return_to=${encodeURIComponent(returnTo || pathFor(lang, 'profile'))}`;
+  const destination = returnTo || pathFor(lang, 'profile');
 
   useEffect(() => {
     if (auth.user && returnTo) {
@@ -80,7 +80,7 @@ export function LoginPage({ lang, auth }) {
       return;
     }
     auth.setUser(user);
-    window.location.assign(returnTo || pathFor(lang, 'profile'));
+    window.location.assign(destination);
   }
 
   if (auth.user) {
@@ -108,11 +108,18 @@ export function LoginPage({ lang, auth }) {
 
           {signingIn && (
             <>
-              <a className="button button-primary google-submit" href={googleURL}>
-                <span>{copy.login.googleSubmit}</span>
-                <Icon type="external" />
-              </a>
-              <div className="login-divider" aria-hidden="true"><span />{copy.login.separator}<span /></div>
+              {externalLoginPath && (
+                <>
+                  <a
+                    className="button button-primary external-login-submit"
+                    href={`${apiBase}${externalLoginPath}?return_to=${encodeURIComponent(destination)}`}
+                  >
+                    <span>{copy.login.externalSubmit}</span>
+                    <Icon type="external" />
+                  </a>
+                  <div className="login-divider" aria-hidden="true"><span />{copy.login.separator}<span /></div>
+                </>
+              )}
               <div className="login-modes">
                 {['login', 'code'].map((key) => (
                   <button key={key} type="button" aria-pressed={mode === key} onClick={() => switchMode(key)}>

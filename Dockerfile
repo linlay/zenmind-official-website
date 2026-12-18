@@ -18,6 +18,10 @@ RUN npm run build
 FROM nginx:1.29-alpine
 
 ENV AUTHENTIK_OUTPOST_UPSTREAM=http://authentik-server:9000
+ENV OFFICIAL_SERVER_UPSTREAM=http://zenmind-official-server:8080
+ENV MARKET_SERVER_URL=http://zenmind-market-server:8088
+ENV MARKET_WEBSITE_UPSTREAM=http://zenmind-market-website:80
+ENV SSO_HEADER_PREFIX=X-ZenMind
 ENV SSO_BRIDGE_TOKEN=
 ENV SITE_PUBLIC_SCHEME=https
 ENV SITE_CANONICAL_HOST=localhost

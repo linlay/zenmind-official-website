@@ -40,15 +40,16 @@ npm install
 npm run dev
 ```
 
-### 生产构建
+### 测试与生产构建
 
 ```bash
+npm test
 npm run build
 ```
 
 构建产物输出到 `dist/`。
 
-登录页默认通过 `VITE_API_BASE=/api` 调用后端。容器部署时，项目内的 nginx 会把普通 `/api` 代理到共享 Docker 网络里的 `zenmind-official-server:8080`。邮箱密码、Google、邮箱验证码和 Desktop Broker 均走官网第一方认证；`/api/auth/sso/session` 的 authentik forward-auth 只在兼容观察期作为回滚桥保留。
+登录页默认通过 `VITE_API_BASE=/api` 调用后端。开发时 Vite 把 API 和 OIDC 请求代理到 `http://localhost:8080`，可用 `DEV_API_UPSTREAM` 覆盖。容器内 Nginx 使用 `OFFICIAL_SERVER_UPSTREAM`。邮箱密码、Google、邮箱验证码和 Desktop Broker 均走官网第一方认证。`/api/auth/sso/session` 保留 authentik 回滚桥。
 
 生产 canonical host 是 `www.zenmind.cc`。裸域 `zenmind.cc` 只作为入口保留，nginx 会用 `308` 跳转到 `https://www.zenmind.cc$request_uri`，使 host-only Session Cookie 和 OIDC Issuer 始终保持单一来源。
 
@@ -73,7 +74,11 @@ WEBSITE_PORT=8081 docker compose up --build
 SSO_BRIDGE_TOKEN=<shared-secret> AUTHENTIK_OUTPOST_UPSTREAM=http://authentik-server:9000 docker compose up --build
 ```
 
-生产 canonical host 与裸域跳转通过 `SITE_PUBLIC_SCHEME`、`SITE_CANONICAL_HOST`、`SITE_REDIRECT_HOST` 配置。
+生产 canonical host 与裸域跳转通过 `SITE_PUBLIC_SCHEME`、`SITE_CANONICAL_HOST`、`SITE_REDIRECT_HOST` 配置。部署参数见 [.env.example](.env.example)。修改 Nginx 环境变量后重建容器即可。
+
+- `OFFICIAL_NETWORK` 与后端保持一致。`OFFICIAL_SERVER_NAME` 指定后端容器名，默认按 8080 端口访问，也可以直接设置 `OFFICIAL_SERVER_UPSTREAM`。官网镜像名和容器名可用 `WEBSITE_IMAGE`、`OFFICIAL_WEBSITE_NAME` 覆盖。
+- `SSO_HEADER_PREFIX` 要与后端 `configs/brand.yaml` 的 `header_prefix` 或其环境覆盖值一致。
+- `MARKET_SERVER_URL` 供 npm 和 artifacts 直连，需与后端 Market 服务地址对应。`MARKET_WEBSITE_UPSTREAM` 指定市场页面服务。上游地址都使用带协议的源地址，末尾不加斜杠。
 
 ## 3. 当前路由
 
@@ -104,17 +109,18 @@ English:
 
 当前前端事实源集中在以下文件：
 
-- `src/content/site.js` 的 `brand` 统一维护品牌名、Logo 和 favicon。图片路径从 `public/` 根目录起算。更改后重新构建即可，版权年份随浏览器当前年份更新。
-- `src/content/zh.js` 和 `en.js` 维护双语内容。构建时用中文首页 SEO 生成默认 HTML，React 加载后根据页面和语言更新标题、描述及分享地址。产品介绍、独立错误页和图片中的品牌文字仍需单独校对。
-- `src/content/routes.js`、`links.js` 和 `installers.js` 分别维护路由、外链和安装说明。
-- `src/App.jsx`
-  - 维护页面结构、路由映射与复用组件
+- [src/content/site.js](src/content/site.js) 统一维护 JS 品牌名、仓库地址、Logo、favicon 和浏览器偏好键。只改展示名时保留 `namespace`，已有主题偏好和平台覆盖键会继续生效。更改前端配置后运行 `npm run build`。后端的品牌文件独立生效。
+- `site.js` 的 `externalLoginPath` 默认指向 Google 登录入口，路径相对于 `VITE_API_BASE`。只使用站内登录时，将其设为空字符串并重新构建。登录失败页会显示后端返回的错误码。
+- `src/content/zh.js` 和 `en.js` 的中英文文案引用 `brand.name`。Vite 根据中文首页 SEO 生成默认 HTML，React 加载后按页面和语言更新元数据。静态错误页、首屏内联主题脚本和图片单独维护。
+- `src/content/routes.js` 和 `links.js` 分别维护站内路由与外链。文档卡片只为已有目标渲染链接。
+- [src/content/installers.js](src/content/installers.js) 维护可下载平台、规划中平台、识别规则、图标及双语安装说明。新增下载平台时，将平台键与后端 `release.installer_keys` 对齐。
+- `src/app/App.jsx` 和 `src/app/routes.jsx` 维护页面结构与路由注册。
 - `src/styles.css`
   - 维护字体、配色、布局、响应式与动效
 
 安装入口策略：
 
-- 官网仍展示 macOS、Windows 与 Linux 的 Desktop 安装入口状态
+- 下载页展示 Windows、macOS 和规划中的 Linux、iOS、Android
 - macOS 与 Windows 的当前版本、下载地址、文件大小和校验值来自后端 `GET /api/installers`
 - 首页与下载页复用同一份动态 installer catalog
 - 官网只展示下载入口与说明，不再把安装脚本作为仓库产物维护

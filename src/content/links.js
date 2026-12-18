@@ -1,6 +1,8 @@
-export const githubUrl = 'https://github.com/linlay/zenmind';
-export const deployRepoUrl = 'https://github.com/linlay/zenmind-deploy';
-export const docsBaseUrl = 'https://github.com/linlay/zenmind/blob/main/docs';
+import { brand } from './site.js';
+
+export const githubUrl = brand.repository;
+export const deployRepoUrl = `${githubUrl}-deploy`;
+export const docsBaseUrl = `${githubUrl}/blob/main/docs`;
 
 export const marketLinks = {
   zh: '/market/',

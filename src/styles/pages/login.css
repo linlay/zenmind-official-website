@@ -192,7 +192,7 @@
 }
 
 .login-minimal-card .login-submit,
-.login-minimal-card .google-submit {
+.login-minimal-card .external-login-submit {
   width: 100%;
   justify-content: center;
   justify-self: stretch;
@@ -203,11 +203,11 @@
   opacity: 0.58;
 }
 
-.google-submit {
+.external-login-submit {
   margin-top: -8px;
 }
 
-.login-minimal-card .google-submit {
+.login-minimal-card .external-login-submit {
   margin-top: 0;
 }
 
