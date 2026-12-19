@@ -9,12 +9,11 @@ function template() {
 const format = (value) => JSON.stringify(value, null, 2);
 const publicPath = (name) => `${apiBase}/updates/${encodeURIComponent(name)}`;
 
-export function UpdateFeedsPanel({ lang }) {
+export function UpdateFeedsPanel({ lang, dirty, setDirty }) {
   const copy = languages[lang].updates;
   const [items, setItems] = useState([]);
   const [editor, setEditor] = useState(null);
   const [history, setHistory] = useState([]);
-  const [dirty, setDirty] = useState(false);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');

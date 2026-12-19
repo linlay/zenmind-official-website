@@ -4,7 +4,7 @@ ZenMind 官网前端仓库，用于构建并发布 `www.zenmind.cc` 的双语官
 
 ## 1. 项目定位
 
-`website` 只负责官网前端展示和登录 UI。真实认证 API 由同级 `../server` 项目提供。
+`website` 负责官网展示、登录和管理后台。认证与权限校验由官网服务负责。
 
 当前职责边界：
 
@@ -13,7 +13,7 @@ ZenMind 官网前端仓库，用于构建并发布 `www.zenmind.cc` 的双语官
 - 文档、新闻、市场页面
 - GitHub 与官方 deploy 入口引导
 - `/login` 统一认证入口 UI
-- `/admin` 和 `/en/admin` 更新清单管理 UI
+- `/admin` 和 `/en/admin` 更新清单管理与桌面异常监控入口
 
 不负责的内容：
 
@@ -24,13 +24,13 @@ ZenMind 官网前端仓库，用于构建并发布 `www.zenmind.cc` 的双语官
 - MySQL 用户与会话存储
 - 后端与 MySQL 的 Compose 编排
 
-后端实现位于同级 `../server` 项目。
+后端实现位于同级 `../zenmind-official-server` 项目。
 
 ## 2. 本地开发
 
 ### 前置要求
 
-- Node.js 20+
+- Node.js 22.12+
 - npm 10+
 
 ### 启动开发环境
@@ -84,6 +84,7 @@ SSO_BRIDGE_TOKEN=<shared-secret> AUTHENTIK_OUTPOST_UPSTREAM=http://authentik-ser
 - `/documents`
 - `/news`
 - `/login`
+- `/admin/desktop-errors`
 
 English:
 
@@ -92,6 +93,7 @@ English:
 - `/en/documents`
 - `/en/news`
 - `/en/login`
+- `/en/admin/desktop-errors`
 
 市场入口由官网 Nginx 挂载到独立市场站：
 
@@ -149,13 +151,14 @@ English:
 发布前建议检查：
 
 ```bash
+npm test
 npm run build
 docker compose config
 ```
 
 确认：
 
-- 中英文 10 个页面入口可构建
+- 中英文页面入口可构建
 - 首页首屏能直接看到 Desktop 下载入口
 - `/login` 登录 UI 构建通过，并只依赖 `VITE_API_BASE`
 
@@ -172,3 +175,11 @@ Admin API 的每次读取和写入均由后端校验管理员权限，写入还�
 更新清单由后端 `UPDATES_DIR` 目录直接提供；手动放入或替换 JSON 即时生效。Admin 编辑相同文件，私有说明和历史保留在 `.admin/`，停用内容保留在 `.disabled/`。
 
 测试与生产通过不同域名的更新源隔离。管理界面允许合法的 SemVer 预发布版本，生产发布时由管理员选择正式版本。
+
+## 桌面异常监控
+
+管理员从管理后台进入“桌面异常监控”。页面仅在 HTTPS 下请求同源数据。列表、统计和详情共用已应用的筛选条件。详情默认显示最近 20 条匹配事件，可临时查看全部历史范围内最近 20 条。修改状态针对整个问题。离开页面、退出或失去权限后，页面清除报告，不写入浏览器存储。
+
+官网 Nginx 将匿名上报和管理查询转给同一个官网服务。匿名上报只转交必要的请求头，最大 32 KiB。管理请求保留会话、来源和防跨站请求令牌。请将 `SITE_PUBLIC_SCHEME` 设为外部访问协议，保留外部 Host 和端口。后端只应信任官网代理所在的网段。若还有上游代理，需在可信入口恢复真实客户端地址，否则同一代理后的设备会共用一份限流额度。上游也应关闭异常路径的访问日志、正文采样和缓存。
+
+安装依赖后运行 `npm test`。测试在内存中模拟浏览器和接口，只使用合成数据，无需启动网页服务或连接官网。

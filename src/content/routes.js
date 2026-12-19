@@ -8,6 +8,7 @@ export const routeMap = {
     profile: '/profile',
     adminLogin: '/admin/login',
     admin: '/admin',
+    desktopErrors: '/admin/desktop-errors',
     authFailure: '/auth/failure',
   },
   en: {
@@ -19,6 +20,7 @@ export const routeMap = {
     profile: '/en/profile',
     adminLogin: '/en/admin/login',
     admin: '/en/admin',
+    desktopErrors: '/en/admin/desktop-errors',
     authFailure: '/en/auth/failure',
   },
 };

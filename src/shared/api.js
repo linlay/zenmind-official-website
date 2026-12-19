@@ -1,38 +1,40 @@
 export const apiBase = import.meta.env.VITE_API_BASE || '/api';
 
+function requestError(response, data) {
+  const error = new Error(data?.error?.message || data?.message || 'Request failed.');
+  error.code = data?.error?.code;
+  error.status = response.status;
+  return error;
+}
+
 export async function apiRequest(path, options = {}) {
-  const requestOptions = { ...options };
-  const headers = {
-    'Content-Type': 'application/json',
-    ...(options.headers || {}),
-  };
-  if (options.csrf) {
-    const csrfResponse = await fetch(`${apiBase}/auth/csrf`, {
+  const { csrf, headers: extraHeaders, ...requestOptions } = options;
+  const headers = { 'Content-Type': 'application/json', ...extraHeaders };
+  if (csrf) {
+    const { signal, mode, cache, redirect } = requestOptions;
+    const response = await fetch(`${apiBase}/auth/csrf`, {
       credentials: 'include',
       headers: { Accept: 'application/json' },
+      signal,
+      mode,
+      cache: cache || 'no-store',
+      redirect,
     });
-    const csrfData = await csrfResponse.json().catch(() => ({}));
-    if (!csrfResponse.ok || !csrfData.csrfToken) {
-      throw new Error(csrfData.error?.message || 'Unable to verify the current session.');
+    const data = await response.json().catch(() => ({}));
+    signal?.throwIfAborted();
+    if (!response.ok) throw requestError(response, data);
+    if (typeof data?.csrfToken !== 'string' || !data.csrfToken.trim()) {
+      throw Object.assign(new Error('Unable to verify the current session.'), { code: 'csrf_failed' });
     }
-    headers['X-CSRF-Token'] = csrfData.csrfToken;
+    headers['X-CSRF-Token'] = data.csrfToken;
   }
-  delete requestOptions.csrf;
 
   const response = await fetch(`${apiBase}${path}`, {
     credentials: 'include',
-    headers,
     ...requestOptions,
+    headers,
   });
-
   const data = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const message = data.error?.message || data.message || 'Request failed.';
-    const error = new Error(message);
-    error.code = data.error?.code;
-    error.status = response.status;
-    throw error;
-  }
-
+  if (!response.ok) throw requestError(response, data);
   return data;
 }

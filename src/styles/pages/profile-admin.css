@@ -295,3 +295,7 @@
 .profile-actions .button {
   flex: 1 1 180px;
 }
+
+.admin-page .monitor-entry {
+  margin-bottom: 24px;
+}

@@ -1,4 +1,5 @@
-import { UpdateFeedsPanel } from "./UpdateFeedsPanel";
+import { useState } from 'react';
+import { UpdateFeedsPanel } from './UpdateFeedsPanel';
 import { Link } from 'react-router-dom';
 import { languages } from '../../content';
 import { isAdminUser } from '../../shared/auth';
@@ -7,6 +8,27 @@ import { PageHeader } from '../../shared/components/PageHeader';
 import { UsageMetricCard } from '../../shared/components/UsageMetricCard';
 import { UsagePlaceholderChart } from '../../shared/components/UsagePlaceholderChart';
 import { pathFor } from '../../shared/routing';
+
+function AdminTools({ lang }) {
+  const [dirty, setDirty] = useState(false);
+  const copy = languages[lang];
+
+  function openMonitor(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (dirty && !window.confirm(copy.updates.discard)) event.preventDefault();
+  }
+
+  return (
+    <>
+      <Link className="button button-secondary monitor-entry" to={pathFor(lang, 'desktopErrors')} onClick={openMonitor}>
+        <Icon type="monitor" />
+        {copy.nav.desktopErrors}
+        <Icon type="arrow" />
+      </Link>
+      <UpdateFeedsPanel lang={lang} dirty={dirty} setDirty={setDirty} />
+    </>
+  );
+}
 
 export function AdminPage({ lang, auth }) {
   const copy = languages[lang];
@@ -32,7 +54,7 @@ export function AdminPage({ lang, auth }) {
     );
   }
 
-  if (!isAdminUser(auth.user)) {
+  if (!isAdminUser(auth.user) || auth.user.enabled !== true) {
     return (
       <section className="page-section admin-page">
         <PageHeader eyebrow={copy.admin.noPermissionTitle} title={copy.admin.noPermissionTitle} intro={copy.admin.noPermissionBody} />
@@ -43,7 +65,7 @@ export function AdminPage({ lang, auth }) {
   return (
     <section className="page-section admin-page">
       <PageHeader eyebrow={copy.admin.eyebrow} title={copy.admin.title} intro={copy.admin.intro} />
-      <UpdateFeedsPanel key={auth.user.id} lang={lang} />
+      <AdminTools key={auth.user.id} lang={lang} />
       <div className="admin-dashboard" data-reveal>
         <article className="content-card admin-overview-card">
           <div className="profile-section-top">
